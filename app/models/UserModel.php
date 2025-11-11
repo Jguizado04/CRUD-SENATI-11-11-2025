@@ -1,19 +1,16 @@
 <?php
 
-require_once 'connection.php';
-
+require_once __DIR__ . '/../models/Connection.php';
 class UserModel {
     private $pdo;
 
     public function __construct() {
-      $this->pdo = Conecction::conectar();
       
+        $this->pdo = Connection::conectar();
     }
 
-    public function getALLUser(){
-      $stmt = $this->pdo->query("SELECT * FROM User");
-      return $stmit->fetchaAll();  
+    public function getAllUsers() {
+        $stmt = $this->pdo->query("SELECT * FROM users");
+        return $stmt->fetchAll();
     }
-
 }
-?>
